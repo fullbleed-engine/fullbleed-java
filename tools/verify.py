@@ -82,7 +82,7 @@ def main():
             BUILD / "receipt.pdf",
             "Workshop receipt",
             1,
-            [(0, "R&D <b>Avery</b>"), (0, "$85.00")],
+            [(0, "Avery Chen"), (0, "$85.00")],
         )
     report = json.dumps(result, indent=2)
     (BUILD / "verification.json").write_text(report + "\n", encoding="utf-8")

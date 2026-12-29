@@ -65,6 +65,10 @@ try:
                 raise AssertionError("Expected invalid name rejection")
         except HTTPError as e:
             assert e.code == 400, e
+    with urlopen(url, timeout=20) as response:
+        receipt.write_bytes(response.read())
+    pdf = PdfReader(receipt, strict=True)
+    assert len(pdf.pages) == 1 and "Avery Chen" in pdf.pages[0].extract_text()
     print(
         "Spring Boot passed. One-page PDF, escaped text, download headers, invalid input."
     )
