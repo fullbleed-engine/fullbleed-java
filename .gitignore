@@ -1,0 +1,11 @@
+/build/
+/dist/
+**/target/
+**/build/
+.gradle/
+/.idea/
+*.iml
+__pycache__/
+*.class
+.kotlin/
+/examples/kotlin/pass.pdf
