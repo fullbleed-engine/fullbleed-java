@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>HTML to PDF for Java and Kotlin | Fullbleed</title>
+<meta name="description" content="Run a one-file Java invoice or return a Spring Boot receipt. Render PDF bytes and PNG previews locally with embedded fonts. Maven and Gradle examples included.">
+<link rel="canonical" href="https://fullbleed-engine.github.io/fullbleed-java/">
+<link rel="icon" href="press.svg" type="image/svg+xml">
+<meta property="og:title" content="Fullbleed for Java and Kotlin">
+<meta property="og:image" content="https://fullbleed-engine.github.io/fullbleed-java/invoice.png">
+<meta property="og:description" content="A Java invoice from one source file. Download the JAR, change the line items and print it locally.">
+<link rel="stylesheet" href="style.css">
+<script src="copy.js" defer></script>
+</head>
+<body>
+<header>
+  <a class="brand" href="./"><img src="press.svg" alt="" width="34" height="34">Fullbleed <span>/ Java</span></a>
+  <nav aria-label="Resources"><a href="#install">Install</a><a href="api/">API</a><a href="https://github.com/fullbleed-engine/fullbleed-java">GitHub ↗</a></nav>
+</header>
+<main>
+  <section class="hero">
+    <div>
+      <p class="label">Java 17+ &nbsp; / &nbsp; Kotlin &nbsp; / &nbsp; MIT</p>
+      <h1>HTML to PDF<br>in <em>Java.</em></h1>
+      <p class="lead">Turn a print stylesheet and your data into a PDF or a page preview. The engine and fonts run locally from one JAR.</p>
+      <div class="actions">
+        <a class="button" href="https://github.com/fullbleed-engine/fullbleed-java/releases/download/v0.1.0/fullbleed-0.1.0.jar">Download JAR <span>↓</span></a>
+        <a class="button outline" href="https://github.com/fullbleed-engine/fullbleed-java/releases/download/v0.1.0/Invoice.java">Get Invoice.java <span>↓</span></a>
+      </div>
+      <p>Save both files together, then run this command.</p>
+      <div class="code"><pre><code>java --enable-native-access=ALL-UNNAMED -cp fullbleed-0.1.0.jar Invoice.java</code></pre></div>
+      <p class="hint">Change the client or print run in the source. Run it again to replace <code>invoice.pdf</code> and <code>invoice.png</code>.</p>
+    </div>
+    <figure>
+      <a href="invoice.pdf" aria-label="Open the Sundial Press invoice PDF"><img src="invoice.png" width="992" height="1403" alt="Sundial Press invoice with a sunset over hills, four itemized print charges and a total of $1,830."></a>
+      <figcaption><span>01 &nbsp; / &nbsp; Sundial Press</span> <a href="invoice.pdf">View PDF ↗</a></figcaption>
+    </figure>
+  </section>
+  <section id="install">
+    <p class="label">Fullbleed Java &nbsp; / &nbsp; 0.1.0</p>
+    <h2>Add it to your app</h2>
+    <div class="grid">
+      <div>
+        <p>Add the Fullbleed repository to your build and pin the library version. The JAR includes Fullbleed 2.5.66, Inter, DM Serif Display and Bebas Neue.</p>
+        <p>Use a 64-bit JDK on Windows (x64), Linux with glibc (x64 or Arm64), or macOS (Intel or Apple silicon). Pass <code>--enable-native-access=ALL-UNNAMED</code> when running a classpath app.</p>
+        <p><a href="https://github.com/fullbleed-engine/fullbleed-java/releases/tag/v0.1.0">Release notes and checksums ↗</a></p>
+      </div>
+      <div>
+        <details open><summary>Maven</summary>
+          <div class="code"><pre><code>&lt;repositories&gt;
+  &lt;repository&gt;
+    &lt;id&gt;fullbleed&lt;/id&gt;
+    &lt;url&gt;https://fullbleed-engine.github.io/fullbleed-java/maven/&lt;/url&gt;
+  &lt;/repository&gt;
+&lt;/repositories&gt;
+&lt;dependencies&gt;
+  &lt;dependency&gt;
+    &lt;groupId&gt;dev.fullbleed&lt;/groupId&gt;
+    &lt;artifactId&gt;fullbleed&lt;/artifactId&gt;
+    &lt;version&gt;0.1.0&lt;/version&gt;
+  &lt;/dependency&gt;
+&lt;/dependencies&gt;</code></pre></div>
+        </details>
+        <details><summary>Gradle Kotlin DSL</summary>
+          <div class="code"><pre><code>repositories {
+    mavenCentral()
+    maven("https://fullbleed-engine.github.io/fullbleed-java/maven/") {
+        content { includeModule("dev.fullbleed", "fullbleed") }
+    }
+}
+dependencies {
+    implementation("dev.fullbleed:fullbleed:0.1.0")
+}</code></pre></div>
+        </details>
+      </div>
+    </div>
+  </section>
+  <section>
+    <p class="label">02 &nbsp; / &nbsp; More examples</p>
+    <h2>Print from a service or a script</h2>
+    <div class="grid examples">
+      <article>
+        <h3>Spring Boot receipt</h3>
+        <p>Insert a customer's name as escaped text. Return a one-page PDF as a download with a filename and a no-store cache policy.</p>
+        <a href="receipt.pdf">Receipt PDF ↗</a> &nbsp; <a href="https://github.com/fullbleed-engine/fullbleed-java/tree/v0.1.0/examples/spring-boot">Maven project ↗</a>
+      </article>
+      <article>
+        <h3>Kotlin workshop pass</h3>
+        <p>Set a custom paper size, style the pass in print CSS and render PDF bytes from Kotlin. Save the result with the Java file API.</p>
+        <a href="pass.pdf">Pass PDF ↗</a> &nbsp; <a href="https://github.com/fullbleed-engine/fullbleed-java/tree/v0.1.0/examples/kotlin">Gradle project ↗</a>
+      </article>
+    </div>
+    <p><a class="button" href="https://github.com/fullbleed-engine/fullbleed-java/releases/download/v0.1.0/fullbleed-examples.zip">Download examples <span>↓</span></a></p>
+  </section>
+</main>
+<footer><a href="https://docs.fullbleed.dev/">Fullbleed documentation</a><a href="https://github.com/fullbleed-engine/fullbleed-java/issues">Report an issue ↗</a></footer>
+</body>
+</html>

@@ -1,0 +1,75 @@
+:root {
+  --ink: #173635;
+  --accent: #aa3e20;
+  --rule: #b3c6bc;
+  background: #f9f8f1;
+  color: var(--ink);
+  font: 17px/1.55 system-ui, sans-serif;
+}
+* { box-sizing: border-box; }
+body { width: min(1160px, 90%); margin: auto; }
+a { color: inherit; text-underline-offset: .2em; }
+a:hover, summary:hover { color: var(--accent); }
+:focus-visible { outline: 3px solid #df6228; outline-offset: 5px; }
+header, nav, .brand, footer, figcaption, .actions, .button { display: flex; align-items: center; }
+header, footer, figcaption { justify-content: space-between; gap: .7rem; }
+header { padding: 1.15rem 0; }
+header a { text-decoration: none; }
+.brand { gap: .6rem; font: bold 1.5rem Georgia, serif; letter-spacing: -.04em; }
+.brand span { font: 500 .95rem system-ui; letter-spacing: 0; }
+nav { gap: clamp(.7rem, 3vw, 2.2rem); font-size: .95rem; font-weight: 600; }
+section, footer { border-top: 1px solid var(--rule); padding: clamp(2.25rem, 5.7vw, 4.3rem) 0; }
+.hero, .grid { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: clamp(2rem, 6vw, 5.4rem); }
+.hero { align-items: center; }
+h1, h2, h3 { font-family: Georgia, 'Times New Roman', serif; font-weight: 500; text-wrap: balance; }
+h1 { font-size: clamp(3.8rem, 7.35vw, 6rem); letter-spacing: -.06em; line-height: .99; margin: 1.45rem 0; }
+em { color: var(--accent); }
+h2 { font-size: clamp(2.3rem, 4.4vw, 3.45rem); line-height: 1.06; letter-spacing: -.04em; margin: .75rem 0 1.75rem; }
+h3 { font-size: 1.6rem; letter-spacing: -.02em; line-height: 1.1; margin: 0; }
+p { margin: 0 0 1rem; max-width: 58ch; }
+.lead { font-size: clamp(1.13rem, 1.6vw, 1.32rem); line-height: 1.43; max-width: 39ch; }
+.label, figcaption { font: bold .78rem/1.5 system-ui, sans-serif; letter-spacing: .08em; text-transform: uppercase; }
+.label { color: var(--accent); }
+.actions { flex-wrap: wrap; margin: 1.8rem 0; gap: .65rem; }
+.button { display: inline-flex; justify-content: center; gap: 1rem; padding: .75rem 1.05rem; font-weight: 650; font-size: .92rem; background: var(--ink); color: white; text-decoration: none; border: 1px solid var(--ink); border-radius: 5px; }
+.outline { background: transparent; color: var(--ink); }
+.button:hover { background: var(--accent); color: white; border-color: var(--accent); }
+figure { width: 100%; max-width: 450px; margin: auto; }
+figure img { width: 100%; height: auto; display: block; background: white; box-shadow: 0 14px 27px #1736351a, 0 0 0 1px #17363515; }
+figcaption { margin-top: 1.3rem; letter-spacing: .045em; }
+code { font-family: Consolas, Menlo, monospace; overflow-wrap: anywhere; }
+.code { background: var(--ink); color: #f9f8f1; padding: 1.1rem; border-radius: 5px; display: flex; align-items: flex-start; gap: .6rem; }
+pre { margin: 0; font-size: .9rem; line-height: 1.55; white-space: pre-wrap; flex: 1; min-width: 0; }
+button { background: none; color: white; border: 1px solid #93aaa3; border-radius: 4px; font: 600 .82rem system-ui; padding: .45rem .65rem; cursor: pointer; }
+button:hover { color: var(--ink); background: white; }
+.hint { margin: .85rem 0 0; color: #415f58; font-size: .94rem; }
+.grid { grid-template-columns: minmax(0, .82fr) minmax(0, 1.18fr); }
+details { border-top: 1px solid var(--rule); }
+details:last-child { border-bottom: 1px solid var(--rule); }
+details .code { margin-bottom: 1rem; }
+summary { cursor: pointer; padding: .8rem 0; font-weight: 600; }
+.examples { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-bottom: 2rem; }
+.examples p { margin-top: .8rem; }
+footer { font-size: .93rem; flex-wrap: wrap; padding: 1.65rem 0; }
+@media (max-width: 835px) {
+  .hero, .grid, .examples { grid-template-columns: minmax(0, 1fr); gap: 2rem; }
+  figure { max-width: 380px; }
+  h1 { font-size: clamp(3.3rem, 12.6vw, 5rem); }
+  .hero div, .grid div { min-width: 0; }
+}
+@media (max-width: 530px) {
+  header { padding: .85rem 0; }
+  .brand { font-size: 1.27rem; gap: .3rem; }
+  .brand img { width: 27px; height: 27px; }
+  .brand span { display: none; }
+  nav { font-size: .8rem; }
+  .button { padding: .7rem .78rem; font-size: .85rem; gap: .44rem; }
+  .code { flex-direction: column; padding: .8rem; }
+  pre { width: 100%; font-size: .82rem; }
+  .label, figcaption { font-size: .7rem; }
+}
+
+@media (max-width: 368px) {
+  h1 { font-size: 13.8vw; }
+  .actions .button { width: 100%; }
+}
